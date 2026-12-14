@@ -1,0 +1,124 @@
+---
+title: "Architecture Principles Document"
+date: "{{meta.date}}"
+author: "{{meta.author}}"
+status: "{{meta.status}}"
+version: "{{meta.version}}"
+---
+
+# Architecture Principles Document
+
+{{#if meta.description}}
+> {{meta.description}}
+{{/if}}
+
+| Property | Value |
+|----------|-------|
+| Date | {{meta.date}} |
+| Author | {{meta.author}} |
+| Status | {{meta.status}} |
+| Version | {{meta.version}} |
+| Metamodel | ArchiMate 3.2 |
+
+---
+
+## 1. Motivation Context
+
+{{#if views.motivation.diagram}}
+![Motivation View]({{views.motivation.diagram}})
+{{/if}}
+
+### Drivers
+
+| Driver | Description |
+|--------|-------------|
+{{#each elements.drivers}}
+| {{this.label}} | {{this.description}} |
+{{/each}}
+
+### Goals
+
+| Goal | Description | Influenced By |
+|------|-------------|---------------|
+{{#each elements.goals}}
+| {{this.label}} | {{this.description}} | {{this.influencedBy}} |
+{{/each}}
+
+---
+
+## 2. Architecture Principles
+
+{{#if views.strategy.diagram}}
+![Strategy View]({{views.strategy.diagram}})
+{{/if}}
+
+{{#each elements.principles}}
+### {{this.label}}
+
+| Attribute | Value |
+|-----------|-------|
+| Statement | {{this.description}} |
+| Rationale | {{this.rationale}} |
+| Implications | {{this.implications}} |
+| Related Goals | {{this.relatedGoals}} |
+| Status | {{this.status}} |
+
+{{#if this.violations}}
+**Validation Results:**
+
+| Element | Violation | Severity |
+|---------|-----------|----------|
+{{#each this.violations}}
+| {{this.element}} | {{this.message}} | {{this.severity}} |
+{{/each}}
+{{/if}}
+
+---
+
+{{/each}}
+
+## 3. Strategic Alignment
+
+### Capabilities
+
+| Capability | Description | Realized By |
+|------------|-------------|-------------|
+{{#each elements.capabilities}}
+| {{this.label}} | {{this.description}} | {{this.realizedBy}} |
+{{/each}}
+
+### Value Streams
+
+| Value Stream | Description | Stages |
+|-------------|-------------|--------|
+{{#each elements.valueStreams}}
+| {{this.label}} | {{this.description}} | {{this.stages}} |
+{{/each}}
+
+### Courses of Action
+
+| Course of Action | Description | Addresses |
+|-----------------|-------------|-----------|
+{{#each elements.coursesOfAction}}
+| {{this.label}} | {{this.description}} | {{this.addresses}} |
+{{/each}}
+
+---
+
+## 4. Principle–Goal Traceability
+
+| Principle | Goal | Driver | Assessment |
+|-----------|------|--------|------------|
+{{#each traceability}}
+| {{this.principle}} | {{this.goal}} | {{this.driver}} | {{this.assessment}} |
+{{/each}}
+
+---
+
+## 5. Principle Compliance Summary
+
+| Principle | Compliant | Violations | Warnings |
+|-----------|-----------|------------|----------|
+{{#each complianceSummary}}
+| {{this.principle}} | {{this.compliant}} | {{this.violations}} | {{this.warnings}} |
+{{/each}}

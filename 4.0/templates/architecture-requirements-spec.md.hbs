@@ -1,0 +1,151 @@
+---
+title: "Architecture Requirements Specification"
+date: "{{meta.date}}"
+author: "{{meta.author}}"
+status: "{{meta.status}}"
+version: "{{meta.version}}"
+---
+
+# Architecture Requirements Specification
+
+{{#if meta.description}}
+> {{meta.description}}
+{{/if}}
+
+| Property | Value |
+|----------|-------|
+| Date | {{meta.date}} |
+| Author | {{meta.author}} |
+| Status | {{meta.status}} |
+| Version | {{meta.version}} |
+| Metamodel | ArchiMate 4.0 |
+
+---
+
+## 1. Stakeholder Analysis
+
+{{#if views.stakeholder.diagram}}
+![Stakeholder View]({{views.stakeholder.diagram}})
+{{/if}}
+
+### Stakeholders
+
+| Stakeholder | Description | Key Concerns |
+|-------------|-------------|--------------|
+{{#each elements.stakeholders}}
+| {{this.label}} | {{this.description}} | {{this.concerns}} |
+{{/each}}
+
+### Stakeholder–Driver Associations
+
+| Stakeholder | Driver | Influence |
+|-------------|--------|-----------|
+{{#each relationships.stakeholderDrivers}}
+| {{this.stakeholder}} | {{this.driver}} | {{this.influence}} |
+{{/each}}
+
+---
+
+## 2. Goal Realization
+
+{{#if views.goalRealization.diagram}}
+![Goal Realization View]({{views.goalRealization.diagram}})
+{{/if}}
+
+### Goals
+
+| Goal | Description | Priority | Measured By |
+|------|-------------|----------|-------------|
+{{#each elements.goals}}
+| {{this.label}} | {{this.description}} | {{this.priority}} | {{this.measuredBy}} |
+{{/each}}
+
+### Goal Decomposition
+
+| Parent Goal | Sub-Goal | Relationship |
+|-------------|----------|-------------|
+{{#each relationships.goalDecomposition}}
+| {{this.parent}} | {{this.child}} | {{this.type}} |
+{{/each}}
+
+### Goal–Requirement Traceability
+
+| Goal | Requirement | Realized By |
+|------|-------------|-------------|
+{{#each relationships.goalRequirements}}
+| {{this.goal}} | {{this.requirement}} | {{this.realizedBy}} |
+{{/each}}
+
+---
+
+## 3. Requirements Realization
+
+{{#if views.requirementsRealization.diagram}}
+![Requirements Realization View]({{views.requirementsRealization.diagram}})
+{{/if}}
+
+### Requirements
+
+| ID | Requirement | Priority | Status | Realized By |
+|----|-------------|----------|--------|-------------|
+{{#each elements.requirements}}
+| {{this.id}} | {{this.label}} | {{this.priority}} | {{this.status}} | {{this.realizedBy}} |
+{{/each}}
+
+### Constraints
+
+| Constraint | Description | Restricts |
+|------------|-------------|-----------|
+{{#each elements.constraints}}
+| {{this.label}} | {{this.description}} | {{this.restricts}} |
+{{/each}}
+
+### Realization Matrix
+
+| Requirement | Realizing Element | Element Type | Domain |
+|-------------|-------------------|-------------|--------|
+{{#each relationships.realization}}
+| {{this.requirement}} | {{this.element}} | {{this.elementType}} | {{this.domain}} |
+{{/each}}
+
+---
+
+## 4. Motivation Overview
+
+{{#if views.motivation.diagram}}
+![Motivation View]({{views.motivation.diagram}})
+{{/if}}
+
+### Drivers
+
+| Driver | Description | Source |
+|--------|-------------|-------|
+{{#each elements.drivers}}
+| {{this.label}} | {{this.description}} | {{this.source}} |
+{{/each}}
+
+### Assessments
+
+| Assessment | Description | Related Driver |
+|------------|-------------|----------------|
+{{#each elements.assessments}}
+| {{this.label}} | {{this.description}} | {{this.relatedDriver}} |
+{{/each}}
+
+### Motivation Chain
+
+| Driver | Assessment | Goal | Requirement | Realizing Element |
+|--------|------------|------|-------------|-------------------|
+{{#each motivationChains}}
+| {{this.driver}} | {{this.assessment}} | {{this.goal}} | {{this.requirement}} | {{this.element}} |
+{{/each}}
+
+---
+
+## Appendix: Requirements Traceability Matrix
+
+| Req ID | Requirement | Goal | Stakeholder | Realizing Element | Status |
+|--------|-------------|------|-------------|-------------------|--------|
+{{#each traceabilityMatrix}}
+| {{this.id}} | {{this.requirement}} | {{this.goal}} | {{this.stakeholder}} | {{this.element}} | {{this.status}} |
+{{/each}}

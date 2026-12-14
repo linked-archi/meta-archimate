@@ -1,0 +1,174 @@
+{
+  "id": "meta-archimate",
+  "requires": [
+    "meta-core"
+  ],
+  "assets": [
+    {
+      "file": "3.0/archimate3-onto.ttl",
+      "namespace": "https://meta.linked.archi/archimate3/onto/3.0#"
+    },
+    {
+      "file": "3.0/archimate3-tax.ttl",
+      "namespace": "https://meta.linked.archi/archimate3/tax/3.0#"
+    },
+    {
+      "file": "3.1/archimate3.1-onto.ttl",
+      "namespace": "https://meta.linked.archi/archimate3/onto/3.1#"
+    },
+    {
+      "file": "3.1/archimate3.1-tax.ttl",
+      "namespace": "https://meta.linked.archi/archimate3/tax/3.1#"
+    },
+    {
+      "file": "3.2/archimate3.2-deliverable-templates.ttl",
+      "namespace": "https://meta.linked.archi/archimate3/deliverable-templates#"
+    },
+    {
+      "file": "3.2/archimate3.2-derivation-rules.ttl",
+      "namespace": "https://meta.linked.archi/archimate3/derivation#"
+    },
+    {
+      "file": "3.2/archimate3.2-element-shapes.ttl",
+      "namespace": "https://meta.linked.archi/archimate3/element-shapes#"
+    },
+    {
+      "file": "3.2/archimate3.2-metamodel.ttl",
+      "namespace": "https://meta.linked.archi/archimate3/metamodel#"
+    },
+    {
+      "file": "3.2/archimate3.2-notation.ttl",
+      "namespace": "https://meta.linked.archi/archimate3/notation#"
+    },
+    {
+      "file": "3.2/archimate3.2-onto.ttl",
+      "namespace": "https://meta.linked.archi/archimate3/onto#"
+    },
+    {
+      "file": "3.2/archimate3.2-presentation-contexts.ttl",
+      "namespace": "https://meta.linked.archi/archimate3/presentation-contexts#"
+    },
+    {
+      "file": "3.2/archimate3.2-principle-shapes.ttl",
+      "namespace": "https://meta.linked.archi/archimate3/principle-shapes#"
+    },
+    {
+      "file": "3.2/archimate3.2-questions.ttl",
+      "namespace": "https://meta.linked.archi/archimate3/questions#"
+    },
+    {
+      "file": "3.2/archimate3.2-reference-data.ttl",
+      "namespace": "https://meta.linked.archi/archimate3/reference-data#"
+    },
+    {
+      "file": "3.2/archimate3.2-reference-models.ttl",
+      "namespace": "https://meta.linked.archi/archimate3/reference-models#"
+    },
+    {
+      "file": "3.2/archimate3.2-relationship-shapes.ttl",
+      "namespace": "https://meta.linked.archi/archimate3/shapes#"
+    },
+    {
+      "file": "3.2/archimate3.2-relationship-tables.ttl",
+      "namespace": "https://meta.linked.archi/archimate3/relationship-tables#"
+    },
+    {
+      "file": "3.2/archimate3.2-tax.ttl",
+      "namespace": "https://meta.linked.archi/archimate3/tax#"
+    },
+    {
+      "file": "3.2/archimate3.2-viewpoint-shapes.ttl",
+      "namespace": "https://meta.linked.archi/archimate3/viewpoint-shapes#"
+    },
+    {
+      "file": "3.2/archimate3.2-viewpoints.ttl",
+      "namespace": "https://meta.linked.archi/archimate3/viewpoints#"
+    },
+    {
+      "file": "4.0/archimate4-deliverable-templates.ttl",
+      "namespace": "https://meta.linked.archi/archimate4/deliverable-templates#"
+    },
+    {
+      "file": "4.0/archimate4-derivation-rules.ttl",
+      "namespace": "https://meta.linked.archi/archimate4/derivation#"
+    },
+    {
+      "file": "4.0/archimate4-element-shapes.ttl",
+      "namespace": "https://meta.linked.archi/archimate4/element-shapes#"
+    },
+    {
+      "file": "4.0/archimate4-metamodel.ttl",
+      "namespace": "https://meta.linked.archi/archimate4/metamodel#"
+    },
+    {
+      "file": "4.0/archimate4-notation.ttl",
+      "namespace": "https://meta.linked.archi/archimate4/notation#"
+    },
+    {
+      "file": "4.0/archimate4-onto.ttl",
+      "namespace": "https://meta.linked.archi/archimate4/onto#"
+    },
+    {
+      "file": "4.0/archimate4-presentation-contexts.ttl",
+      "namespace": "https://meta.linked.archi/archimate4/presentation-contexts#"
+    },
+    {
+      "file": "4.0/archimate4-principle-shapes.ttl",
+      "namespace": "https://meta.linked.archi/archimate4/principle-shapes#"
+    },
+    {
+      "file": "4.0/archimate4-questions.ttl",
+      "namespace": "https://meta.linked.archi/archimate4/questions#"
+    },
+    {
+      "file": "4.0/archimate4-reference-data.ttl",
+      "namespace": "https://meta.linked.archi/archimate4/reference-data#"
+    },
+    {
+      "file": "4.0/archimate4-reference-models.ttl",
+      "namespace": "https://meta.linked.archi/archimate4/reference-models#"
+    },
+    {
+      "file": "4.0/archimate4-relationship-shapes.ttl",
+      "namespace": "https://meta.linked.archi/archimate4/shapes#"
+    },
+    {
+      "file": "4.0/archimate4-relationship-tables.ttl",
+      "namespace": "https://meta.linked.archi/archimate4/relationship-tables#"
+    },
+    {
+      "file": "4.0/archimate4-tax.ttl",
+      "namespace": "https://meta.linked.archi/archimate4/tax#"
+    },
+    {
+      "file": "4.0/archimate4-viewpoint-shapes.ttl",
+      "namespace": "https://meta.linked.archi/archimate4/viewpoint-shapes#"
+    },
+    {
+      "file": "4.0/archimate4-viewpoints.ttl",
+      "namespace": "https://meta.linked.archi/archimate4/viewpoints#"
+    },
+    {
+      "file": "archimate-framework.ttl",
+      "namespace": "https://meta.linked.archi/archimate/framework#"
+    }
+  ],
+  "staticAssets": [
+    {
+      "directory": "3.2/icons",
+      "mount": "/archimate3/icons/"
+    },
+    {
+      "directory": "4.0/icons",
+      "mount": "/archimate4/icons/"
+    }
+  ],
+  "files": [
+    "3.2/templates/architecture-definition-document.md.hbs",
+    "3.2/templates/architecture-principles-document.md.hbs",
+    "3.2/templates/architecture-requirements-spec.md.hbs",
+    "4.0/templates/architecture-definition-document.md.hbs",
+    "4.0/templates/architecture-principles-document.md.hbs",
+    "4.0/templates/architecture-requirements-spec.md.hbs"
+  ]
+}

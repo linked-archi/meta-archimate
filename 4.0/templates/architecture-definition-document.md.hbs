@@ -1,0 +1,311 @@
+---
+title: "Architecture Definition Document"
+date: "{{meta.date}}"
+author: "{{meta.author}}"
+status: "{{meta.status}}"
+version: "{{meta.version}}"
+---
+
+# Architecture Definition Document
+
+{{#if meta.description}}
+> {{meta.description}}
+{{/if}}
+
+| Property | Value |
+|----------|-------|
+| Date | {{meta.date}} |
+| Author | {{meta.author}} |
+| Status | {{meta.status}} |
+| Version | {{meta.version}} |
+| Metamodel | ArchiMate 4.0 |
+
+---
+
+## 1. Business Domain
+
+Organizational structure, business behavior, and business passive elements.
+
+{{#if views.organization.diagram}}
+![Organization View]({{views.organization.diagram}})
+{{/if}}
+
+### Business Actors
+
+| Actor | Description |
+|-------|-------------|
+{{#each elements.businessActors}}
+| {{this.label}} | {{this.description}} |
+{{/each}}
+
+### Business Roles
+
+| Role | Description | Assigned To |
+|------|-------------|-------------|
+{{#each elements.businessRoles}}
+| {{this.label}} | {{this.description}} | {{this.assignedTo}} |
+{{/each}}
+
+### Business Collaborations
+
+| Collaboration | Description | Participants |
+|---------------|-------------|--------------|
+{{#each elements.businessCollaborations}}
+| {{this.label}} | {{this.description}} | {{this.participants}} |
+{{/each}}
+
+{{#if views.businessProcessCooperation.diagram}}
+![Business Process Cooperation View]({{views.businessProcessCooperation.diagram}})
+{{/if}}
+
+### Business Processes
+
+| Process | Description | Triggers | Services Used |
+|---------|-------------|----------|---------------|
+{{#each elements.businessProcesses}}
+| {{this.label}} | {{this.description}} | {{this.triggers}} | {{this.servicesUsed}} |
+{{/each}}
+
+### Business Services
+
+| Service | Description | Realized By |
+|---------|-------------|-------------|
+{{#each elements.businessServices}}
+| {{this.label}} | {{this.description}} | {{this.realizedBy}} |
+{{/each}}
+
+### Business Objects
+
+| Object | Description |
+|--------|-------------|
+{{#each elements.businessObjects}}
+| {{this.label}} | {{this.description}} |
+{{/each}}
+
+### Information Flows
+
+| From | To | Description |
+|------|----|-------------|
+{{#each relationships.businessFlows}}
+| {{this.source}} | {{this.target}} | {{this.description}} |
+{{/each}}
+
+---
+
+## 2. Application Domain
+
+Application components, interfaces, services, and data objects.
+
+{{#if views.applicationCooperation.diagram}}
+![Application Cooperation View]({{views.applicationCooperation.diagram}})
+{{/if}}
+
+### Application Components
+
+| Component | Description | Domain | Technology |
+|-----------|-------------|--------|------------|
+{{#each elements.applicationComponents}}
+| {{this.label}} | {{this.description}} | {{this.domain}} | {{this.technology}} |
+{{/each}}
+
+### Application Interfaces
+
+| Interface | Description | Exposed By | Protocol |
+|-----------|-------------|------------|----------|
+{{#each elements.applicationInterfaces}}
+| {{this.label}} | {{this.description}} | {{this.exposedBy}} | {{this.protocol}} |
+{{/each}}
+
+### Application Services
+
+| Service | Description | Provided By | Consumed By |
+|---------|-------------|-------------|-------------|
+{{#each elements.applicationServices}}
+| {{this.label}} | {{this.description}} | {{this.providedBy}} | {{this.consumedBy}} |
+{{/each}}
+
+### Data Objects
+
+| Data Object | Description | Accessed By |
+|-------------|-------------|-------------|
+{{#each elements.dataObjects}}
+| {{this.label}} | {{this.description}} | {{this.accessedBy}} |
+{{/each}}
+
+### Data Flows
+
+| From | To | Data Object | Access Type |
+|------|----|-------------|-------------|
+{{#each relationships.applicationFlows}}
+| {{this.source}} | {{this.target}} | {{this.dataObject}} | {{this.accessType}} |
+{{/each}}
+
+---
+
+## 3. Technology Domain
+
+Nodes, devices, system software, networks, and communication paths.
+
+{{#if views.technology.diagram}}
+![Technology View]({{views.technology.diagram}})
+{{/if}}
+
+### Nodes & Devices
+
+| Node | Type | Description | Location |
+|------|------|-------------|----------|
+{{#each elements.technologyNodes}}
+| {{this.label}} | {{this.type}} | {{this.description}} | {{this.location}} |
+{{/each}}
+
+### System Software
+
+| Software | Description | Deployed On |
+|----------|-------------|-------------|
+{{#each elements.systemSoftware}}
+| {{this.label}} | {{this.description}} | {{this.deployedOn}} |
+{{/each}}
+
+### Networks & Communication Paths
+
+| Path | From | To | Description |
+|------|------|----|-------------|
+{{#each elements.communicationPaths}}
+| {{this.label}} | {{this.from}} | {{this.to}} | {{this.description}} |
+{{/each}}
+
+---
+
+## 4. Common Domain
+
+Shared behavior elements used across domains — services, processes, functions, events, capabilities, and value streams.
+
+{{#if views.commonDomain.diagram}}
+![Common Domain View]({{views.commonDomain.diagram}})
+{{/if}}
+
+### Services
+
+| Service | Description | Domain Context | Realized By |
+|---------|-------------|----------------|-------------|
+{{#each elements.commonServices}}
+| {{this.label}} | {{this.description}} | {{this.domainContext}} | {{this.realizedBy}} |
+{{/each}}
+
+### Processes
+
+| Process | Description | Domain Context | Triggers |
+|---------|-------------|----------------|----------|
+{{#each elements.commonProcesses}}
+| {{this.label}} | {{this.description}} | {{this.domainContext}} | {{this.triggers}} |
+{{/each}}
+
+### Functions
+
+| Function | Description | Domain Context | Performed By |
+|----------|-------------|----------------|--------------|
+{{#each elements.commonFunctions}}
+| {{this.label}} | {{this.description}} | {{this.domainContext}} | {{this.performedBy}} |
+{{/each}}
+
+### Events
+
+| Event | Description | Domain Context | Triggers |
+|-------|-------------|----------------|----------|
+{{#each elements.commonEvents}}
+| {{this.label}} | {{this.description}} | {{this.domainContext}} | {{this.triggers}} |
+{{/each}}
+
+### Capabilities
+
+| Capability | Description | Realized By |
+|------------|-------------|-------------|
+{{#each elements.capabilities}}
+| {{this.label}} | {{this.description}} | {{this.realizedBy}} |
+{{/each}}
+
+### Value Streams
+
+| Value Stream | Description | Stages |
+|-------------|-------------|--------|
+{{#each elements.valueStreams}}
+| {{this.label}} | {{this.description}} | {{this.stages}} |
+{{/each}}
+
+---
+
+## 5. Cross-Domain Overview
+
+Relationships spanning multiple domains — serving, realization, and composition.
+
+{{#if views.crossDomain.diagram}}
+![Cross-Domain View]({{views.crossDomain.diagram}})
+{{/if}}
+
+### Domain Summary
+
+| Domain | Element Count | Key Elements |
+|--------|---------------|--------------|
+{{#each domains}}
+| {{this.name}} | {{this.count}} | {{this.keyElements}} |
+{{/each}}
+
+### Cross-Domain Relationships
+
+| Source (Domain) | Relationship | Target (Domain) |
+|-----------------|-------------|-----------------|
+{{#each relationships.crossDomain}}
+| {{this.source}} ({{this.sourceDomain}}) | {{this.type}} | {{this.target}} ({{this.targetDomain}}) |
+{{/each}}
+
+---
+
+## 6. Implementation & Deployment
+
+Artifact deployment on technology infrastructure, work packages, and migration planning.
+
+{{#if views.implementationDeployment.diagram}}
+![Implementation & Deployment View]({{views.implementationDeployment.diagram}})
+{{/if}}
+
+### Artifacts
+
+| Artifact | Description | Realizes |
+|----------|-------------|----------|
+{{#each elements.artifacts}}
+| {{this.label}} | {{this.description}} | {{this.realizes}} |
+{{/each}}
+
+### Work Packages
+
+| Work Package | Description | Delivers |
+|-------------|-------------|----------|
+{{#each elements.workPackages}}
+| {{this.label}} | {{this.description}} | {{this.delivers}} |
+{{/each}}
+
+### Deployment Mapping
+
+| Artifact | Deployed On | Environment |
+|----------|-------------|-------------|
+{{#each deployments}}
+| {{this.artifact}} | {{this.node}} | {{this.environment}} |
+{{/each}}
+
+---
+
+## Appendix A: Element Inventory
+
+| Element | Type | Domain | Description |
+|---------|------|--------|-------------|
+{{#each allElements}}
+| {{this.label}} | {{this.type}} | {{this.domain}} | {{this.description}} |
+{{/each}}
+
+## Appendix B: Relationship Inventory
+
+| Source | Relationship | Target |
+|--------|-------------|--------|
+{{#each allRelationships}}
+| {{this.source}} | {{this.type}} | {{this.target}} |
+{{/each}}

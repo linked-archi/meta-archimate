@@ -1,0 +1,235 @@
+---
+title: "Architecture Definition Document"
+date: "{{meta.date}}"
+author: "{{meta.author}}"
+status: "{{meta.status}}"
+version: "{{meta.version}}"
+---
+
+# Architecture Definition Document
+
+{{#if meta.description}}
+> {{meta.description}}
+{{/if}}
+
+| Property | Value |
+|----------|-------|
+| Date | {{meta.date}} |
+| Author | {{meta.author}} |
+| Status | {{meta.status}} |
+| Version | {{meta.version}} |
+| Metamodel | ArchiMate 3.2 |
+
+---
+
+## 1. Business Organization
+
+Organizational structure — actors, roles, collaborations.
+
+{{#if views.organization.diagram}}
+![Organization View]({{views.organization.diagram}})
+{{/if}}
+
+### Business Actors
+
+| Actor | Description |
+|-------|-------------|
+{{#each elements.businessActors}}
+| {{this.label}} | {{this.description}} |
+{{/each}}
+
+### Business Roles
+
+| Role | Description | Assigned To |
+|------|-------------|-------------|
+{{#each elements.businessRoles}}
+| {{this.label}} | {{this.description}} | {{this.assignedTo}} |
+{{/each}}
+
+### Business Collaborations
+
+| Collaboration | Description | Participants |
+|---------------|-------------|--------------|
+{{#each elements.businessCollaborations}}
+| {{this.label}} | {{this.description}} | {{this.participants}} |
+{{/each}}
+
+---
+
+## 2. Business Process Cooperation
+
+Process interactions, information exchange, application support.
+
+{{#if views.businessProcessCooperation.diagram}}
+![Business Process Cooperation View]({{views.businessProcessCooperation.diagram}})
+{{/if}}
+
+### Business Processes
+
+| Process | Description | Triggers | Services Used |
+|---------|-------------|----------|---------------|
+{{#each elements.businessProcesses}}
+| {{this.label}} | {{this.description}} | {{this.triggers}} | {{this.servicesUsed}} |
+{{/each}}
+
+### Business Services
+
+| Service | Description | Realized By |
+|---------|-------------|-------------|
+{{#each elements.businessServices}}
+| {{this.label}} | {{this.description}} | {{this.realizedBy}} |
+{{/each}}
+
+### Information Flows
+
+| From | To | Description |
+|------|----|-------------|
+{{#each relationships.businessFlows}}
+| {{this.source}} | {{this.target}} | {{this.description}} |
+{{/each}}
+
+---
+
+## 3. Application Cooperation
+
+Application components, interfaces, data flows.
+
+{{#if views.applicationCooperation.diagram}}
+![Application Cooperation View]({{views.applicationCooperation.diagram}})
+{{/if}}
+
+### Application Components
+
+| Component | Description | Layer | Technology |
+|-----------|-------------|-------|------------|
+{{#each elements.applicationComponents}}
+| {{this.label}} | {{this.description}} | {{this.layer}} | {{this.technology}} |
+{{/each}}
+
+### Application Interfaces
+
+| Interface | Description | Exposed By | Protocol |
+|-----------|-------------|------------|----------|
+{{#each elements.applicationInterfaces}}
+| {{this.label}} | {{this.description}} | {{this.exposedBy}} | {{this.protocol}} |
+{{/each}}
+
+### Application Services
+
+| Service | Description | Provided By | Consumed By |
+|---------|-------------|-------------|-------------|
+{{#each elements.applicationServices}}
+| {{this.label}} | {{this.description}} | {{this.providedBy}} | {{this.consumedBy}} |
+{{/each}}
+
+### Data Flows
+
+| From | To | Data Object | Access Type |
+|------|----|-------------|-------------|
+{{#each relationships.applicationFlows}}
+| {{this.source}} | {{this.target}} | {{this.dataObject}} | {{this.accessType}} |
+{{/each}}
+
+---
+
+## 4. Technology Infrastructure
+
+Nodes, devices, system software, networks.
+
+{{#if views.technology.diagram}}
+![Technology View]({{views.technology.diagram}})
+{{/if}}
+
+### Nodes & Devices
+
+| Node | Type | Description | Location |
+|------|------|-------------|----------|
+{{#each elements.technologyNodes}}
+| {{this.label}} | {{this.type}} | {{this.description}} | {{this.location}} |
+{{/each}}
+
+### System Software
+
+| Software | Description | Deployed On |
+|----------|-------------|-------------|
+{{#each elements.systemSoftware}}
+| {{this.label}} | {{this.description}} | {{this.deployedOn}} |
+{{/each}}
+
+### Networks & Communication Paths
+
+| Path | From | To | Description |
+|------|------|----|-------------|
+{{#each elements.communicationPaths}}
+| {{this.label}} | {{this.from}} | {{this.to}} | {{this.description}} |
+{{/each}}
+
+---
+
+## 5. Cross-Layer Overview
+
+Layered view showing serving and realization across all layers.
+
+{{#if views.layered.diagram}}
+![Layered View]({{views.layered.diagram}})
+{{/if}}
+
+### Layer Summary
+
+| Layer | Element Count | Key Elements |
+|-------|---------------|--------------|
+{{#each layers}}
+| {{this.name}} | {{this.count}} | {{this.keyElements}} |
+{{/each}}
+
+### Cross-Layer Relationships
+
+| Source (Layer) | Relationship | Target (Layer) |
+|----------------|-------------|----------------|
+{{#each relationships.crossLayer}}
+| {{this.source}} ({{this.sourceLayer}}) | {{this.type}} | {{this.target}} ({{this.targetLayer}}) |
+{{/each}}
+
+---
+
+## 6. Implementation & Deployment
+
+Artifact deployment on technology infrastructure.
+
+{{#if views.implementationDeployment.diagram}}
+![Implementation & Deployment View]({{views.implementationDeployment.diagram}})
+{{/if}}
+
+### Artifacts
+
+| Artifact | Description | Realizes |
+|----------|-------------|----------|
+{{#each elements.artifacts}}
+| {{this.label}} | {{this.description}} | {{this.realizes}} |
+{{/each}}
+
+### Deployment Mapping
+
+| Artifact | Deployed On | Environment |
+|----------|-------------|-------------|
+{{#each deployments}}
+| {{this.artifact}} | {{this.node}} | {{this.environment}} |
+{{/each}}
+
+---
+
+## Appendix A: Element Inventory
+
+| Element | Type | Layer | Description |
+|---------|------|-------|-------------|
+{{#each allElements}}
+| {{this.label}} | {{this.type}} | {{this.layer}} | {{this.description}} |
+{{/each}}
+
+## Appendix B: Relationship Inventory
+
+| Source | Relationship | Target |
+|--------|-------------|--------|
+{{#each allRelationships}}
+| {{this.source}} | {{this.type}} | {{this.target}} |
+{{/each}}
