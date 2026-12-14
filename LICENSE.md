@@ -45,10 +45,15 @@ The Turtle assets retain their licence declarations, source credits, and rights 
 - [`4.0/archimate4-viewpoints.ttl`](4.0/archimate4-viewpoints.ttl)
 - [`archimate-framework.ttl`](archimate-framework.ttl)
 
+## [CC0 1.0 Universal](https://creativecommons.org/publicdomain/zero/1.0/)
+
+- [`3.2/icons/`](3.2/icons/), the glyphs included
+- [`4.0/icons/`](4.0/icons/), the glyphs included
+
 ## Source and asset notices
 
 The [4.0 ontology](4.0/archimate4-onto.ttl) and the other 4.0 RDF assets give the scope of the declaration in their rights metadata. Definitions and scope notes quoted from the ArchiMate 4 Specification remain the copyright of The Open Group.
 
 The [3.2 relationship shapes](3.2/archimate3.2-relationship-shapes.ttl) cite the Archi relationship matrix and its MIT licence.
 
-The [3.2 icons](3.2/icons/) and [4.0 icons](4.0/icons/) have unresolved provenance. ArchiMate is a registered trademark of The Open Group in the United States and other countries.
+The [3.2 icons](3.2/icons/) and [4.0 icons](4.0/icons/) were drawn for Linked.Archi to represent the ArchiMate notation. They are not The Open Group's own symbols, and CC0 1.0 covers these drawings only, not the notation they depict. ArchiMate is a registered trademark of The Open Group in the United States and other countries.
