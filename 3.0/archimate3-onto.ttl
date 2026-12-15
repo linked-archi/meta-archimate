@@ -29,7 +29,7 @@ relationship pattern. Use archimate3.2-onto.ttl for all new work.'''@en ;
     dcterms:creator          "Kalin Maldzhanski"^^xsd:string ;
     dcterms:description      "OWL ontology defining ArchiMate 3.0 element types and relationships for Linked.Archi."@en ;
     dcterms:issued           "2019-03-17"^^xsd:date ;
-    dcterms:modified         "2026-11-25"^^xsd:date ;
+    dcterms:modified         "2026-12-15"^^xsd:date ;
     dcterms:publisher        <https://linked.archi> ;
     dcterms:publisher        "Linked.Archi"@en ;
     dcterms:source  <http://www.opengroup.org/xsd/archimate/3.0/archimate3_Model.xsd>,
@@ -37,7 +37,7 @@ relationship pattern. Use archimate3.2-onto.ttl for all new work.'''@en ;
     prov:wasDerivedFrom <https://pubs.opengroup.org/architecture/archimate301doc> ;
     dcterms:title            "Linked.Archi ArchiMate 3.0 Ontology"@en ;
     rdfs:comment        "Version 3.0.1: Initial"@en ;
-    owl:imports         <https://meta.linked.archi/core.ttl> ;
+    owl:imports         <https://meta.linked.archi/core#> ;
     owl:versionInfo     "3.0"@en ;
 .
 
