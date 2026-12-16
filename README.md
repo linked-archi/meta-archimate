@@ -46,6 +46,10 @@ The relationship shapes validate qualified relationship instances and direct tri
 
 Each suite has its own rules and relationship tables. A valid derivation asserts the direct triple and describes its qualified relationship, including provenance and certainty. A potential derivation produces a proposition for the modeller to confirm. Its resource reifies the candidate triple and records provenance and certainty. The relationship tables constrain the result. See the [derivation design decision](https://meta.linked.archi/docs/guide/design-decisions/#dd-28-rule-derived-triples-land-in-their-own-graph) and [IRI minting guidance](https://meta.linked.archi/docs/guide/iri-minting/#derived-relationships).
 
+## Contributing
+
+Changes follow the [contributor rules](https://github.com/linked-archi/meta-index/blob/main/AGENTS.md) of `meta-index`, which validates these files and builds [meta.linked.archi](https://meta.linked.archi/) from them.
+
 ## Rights
 
 See the [licence notices](LICENSE.md) for the modelling work and the source rights. ArchiMate is a registered trademark of The Open Group in the United States and other countries. This repository is not the official ArchiMate documentation and is not endorsed by The Open Group.
